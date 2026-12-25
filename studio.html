@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Studio">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%234a5942'/%3E%3Crect x='10' y='10' width='80' height='80' fill='none' stroke='%23c4b550' stroke-width='4'/%3E%3Ctext x='50' y='64' font-family='Arial' font-weight='bold' font-size='42' fill='%23c4b550' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex">
+<title>PressX Studio</title>
+<style>
+@font-face {
+  font-family: ArialPixel;
+  src: url("data:font/ttf;base64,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") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+:root {
+  --bg: #4a5942;
+  --secondary-bg: #3e4637;
+  --accent: #c4b550;
+  --secondary-accent: #958831;
+  --text: #dedfd6;
+  --secondary-text: #d8ded3;
+  --text-3: #a0aa95;
+  --border-light: #8c9284;
+  --border-dark: #292c21;
+  --handle: #384332;
+  --outline: #000;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; margin: 0; padding: 0; }
+html, body {
+  background-color: var(--secondary-bg);
+  color: var(--text);
+  font-family: ArialPixel, system-ui, sans-serif;
+  min-height: 100vh;
+  padding-bottom: env(safe-area-inset-bottom);
+  line-height: 1.5;
+}
+#root { max-width: 480px; margin: 0 auto; padding: max(16px, env(safe-area-inset-top)) 8px 40px; }
+@media (min-width: 700px) {
+  #root { max-width: 920px; padding-left: 16px; padding-right: 16px; }
+}
+@media (min-width: 1100px) {
+  #root { max-width: 1280px; }
+}
+
+.section-grid { display: flex; flex-direction: column; }
+@media (min-width: 700px) {
+  .section-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+    gap: 8px;
+    align-items: start;
+  }
+  .section-grid > .win { margin-bottom: 0; min-width: 0; }
+}
+
+.app-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 12px; }
+.app-title { font-size: 20px; font-weight: 700; color: var(--accent); letter-spacing: 0.02em; margin: 0 0 0 4px; }
+/* window chrome, styled after cs-dialog heading */
+.win {
+  background-color: var(--bg);
+  border: 1px solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  padding: 4px;
+  margin-bottom: 8px;
+}
+.win .content { padding: 8px; }
+
+.section-label {
+  font-size: 12px; color: var(--accent); letter-spacing: 0.03em;
+  margin: 16px 4px 8px; text-transform: uppercase;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.section-label:first-of-type { margin-top: 0; }
+.section-tally { letter-spacing: normal; }
+
+.empty { color: var(--text-3); font-size: clamp(12px, 8.4px + 0.52vw, 15px); padding: 8px 4px; text-align: center; }
+
+.thumb {
+  width: 40px; height: 40px; flex-shrink: 0;
+  background-color: var(--secondary-bg);
+  border: 1px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  object-fit: cover; display: block;
+}
+.row-btns { display: flex; gap: 4px; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+
+/* cs16 button */
+.cs-btn {
+  background-color: var(--bg);
+  color: #fff;
+  padding: 4px 8px;
+  font-size: 14px;
+  line-height: 1.2;
+  border: 1px solid;
+  border-color: var(--border-light) var(--border-dark) var(--border-dark) var(--border-light);
+  user-select: none;
+  cursor: pointer;
+}
+.cs-btn:active {
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+}
+.cs-btn.accent { color: var(--accent); }
+.cs-btn.mini { padding: 4px 8px; font-size: 12px; min-width: 28px; text-align: center; }
+.cs-btn.icon-btn { display: inline-flex; align-items: center; justify-content: center; padding: 4px 8px; }
+.cs-btn.icon-btn svg { width: 16px; height: 16px; display: block; color: var(--text); }
+
+/* cs16 input */
+.cs-input {
+  outline: 0; border: 1px solid; width: 100%;
+  padding: 8px; font-size: 14px; line-height: 1.2;
+  background-color: var(--secondary-bg);
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  color: var(--secondary-text);
+  margin-bottom: 8px;
+}
+.cs-input::placeholder { color: var(--text-3); }
+
+.cs-select {
+  outline: 0; border: 1px solid; width: 100%;
+  padding: 8px 24px 8px 8px; font-size: 14px; line-height: 1.2;
+  background-color: var(--secondary-bg);
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  color: var(--secondary-text);
+  margin-bottom: 8px;
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='4' viewBox='0 0 7 4'%3E%3Cpath d='M0,0 1,0 1,1 0,1 M1,0 2,0 2,1 1,1 M1,1 2,1 2,2 1,2 M2,1 3,1 3,2 2,2 M2,2 3,2 3,3 2,3 M3,2 4,2 4,3 3,3 M3,3 4,3 4,4 3,4 M3,1 4,1 4,2 3,2 M2,0 3,0 3,1 2,1 M3,0 4,0 4,1 3,1 M4,0 5,0 5,1 4,1 M4,2 5,2 5,3 4,3 M4,1 5,1 5,2 4,2 M5,1 6,1 6,2 5,2 M5,0 6,0 6,1 5,1 M6,0 7,0 7,1 6,1 ' fill='%23a0aa95'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 8px top 50%;
+  background-size: 8px auto;
+}
+.cs-select option { background-color: var(--bg); color: var(--text-3); }
+.platform-meta { font-size: 10px; color: var(--text-3); margin-bottom: 2px; }
+
+.add-label { font-size: 12px; color: var(--accent); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.03em; }
+
+/* cs16 checkbox, adapted for category picker (button-style toggle) */
+.cat-picker { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.cs-checkbox { position: relative; }
+.cs-checkbox input {
+  position: absolute; clip: rect(1px,1px,1px,1px); padding: 0; border: 0; height: 1px; width: 1px; overflow: hidden;
+}
+.cs-checkbox__label {
+  cursor: pointer; display: inline-flex; align-items: center; user-select: none;
+  color: var(--secondary-text); font-size: 14px; line-height: 1;
+}
+.cs-checkbox__label:before {
+  content: ""; display: inline-block; width: 13px; height: 13px;
+  background-color: var(--secondary-bg);
+  border: 1px solid;
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+  margin-right: 8px;
+}
+.cs-checkbox input:checked + .cs-checkbox__label { color: var(--accent); }
+.cs-checkbox input:checked + .cs-checkbox__label:before { background-color: var(--accent); }
+
+.title-btn {
+  display: block; max-width: 100%; text-align: left; white-space: normal;
+  cursor: pointer; color: inherit; background: none; border: 0; border-radius: 0; padding: 0; margin: 0;
+  font: inherit; line-height: inherit; overflow-wrap: anywhere; -webkit-appearance: none; appearance: none;
+}
+.title-btn:active { color: var(--accent); }
+
+.is-filtered { display: none !important; }
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px; z-index: 100;
+}
+.modal-box { width: 100%; max-width: 320px; }
+.modal-actions { display: flex; gap: 8px; margin-top: 4px; }
+.modal-actions .cs-btn { flex: 1; }
+
+/* ---- Studio ---- */
+.header-btns { display: flex; gap: 4px; }
+.header-btns .cs-btn { font-family: inherit; }
+a.cs-btn { text-decoration: none; display: inline-block; }
+.cs-btn:focus-visible, .title-btn:focus-visible, .cs-input:focus-visible, .cs-select:focus-visible,
+.cs-checkbox input:focus-visible + .cs-checkbox__label { outline: 1px solid var(--accent); outline-offset: 1px; }
+.cs-btn:disabled { color: var(--text-3); cursor: default; }
+.lock-box { max-width: 360px; margin: 32px auto 0; }
+.lock-box .cs-btn { width: 100%; padding: 8px; }
+.note { font-size: 12px; line-height: 1.4; color: var(--text-3); margin-bottom: 8px; }
+.error { font-size: 12px; line-height: 1.4; color: #e8a0a0; margin-bottom: 8px; }
+.error:empty, .note:empty { display: none; }
+.field-label { display: block; font-size: 12px; line-height: 1.2; color: var(--secondary-text); margin-bottom: 4px; }
+input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-appearance: none; appearance: none; min-height: 35px; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.filter-row .cs-btn[aria-pressed="true"] { color: var(--accent); background-color: var(--secondary-bg);
+  border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark); }
+.filter-row .cs-btn { overflow-wrap: anywhere; }
+.video-card { display: flex; align-items: flex-start; gap: 8px; padding: 8px; }
+.video-card .info { flex: 1; min-width: 0; }
+.video-card .when { font-size: 12px; line-height: 1.2; color: var(--text-3); margin-bottom: 4px; }
+.video-card .when.soon { color: var(--accent); }
+.video-card .when.overdue { color: #e8a0a0; }
+.video-card .title { font-size: 16px; line-height: 1.2; color: white; margin-bottom: 4px; overflow-wrap: anywhere; }
+.video-card .sub { font-size: 12px; line-height: 1.4; color: var(--text-3); overflow-wrap: anywhere; }
+.video-card .show-name { color: var(--secondary-text); }
+.thumb.blank { display: block; }
+.modal-box { max-width: 400px; max-height: 100%; overflow-y: auto; }
+.game-list {
+  height: 176px; overflow-y: auto; padding: 8px; margin-bottom: 8px; background: var(--secondary-bg);
+  border: 1px solid; border-color: var(--border-dark) var(--border-light) var(--border-light) var(--border-dark);
+}
+.game-list .cs-checkbox__label { display: flex; padding: 6px 0; line-height: 1.2; overflow-wrap: anywhere; }
+.game-list .cs-checkbox__label:before { flex-shrink: 0; background-color: var(--bg); }
+.game-list .status { color: var(--text-3); font-size: 12px; margin-left: auto; padding-left: 8px; white-space: nowrap; }
+.modal-actions .danger { color: #e8a0a0; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div class="app-header">
+    <h1 class="app-title">PressX Studio</h1>
+    <div class="header-btns">
+      <a class="cs-btn mini" href="./">Backlog</a>
+      <button type="button" class="cs-btn mini" id="lock-btn" hidden>Lock</button>
+    </div>
+  </div>
+  <div class="error" id="save-error" role="alert"></div>
+  <main id="content"></main>
+</div>
+<div id="modal-slot"></div>
+
+<script>
+(function() {
+  // This page's code is public, so a password check alone would protect nothing.
+  // Shows and videos are only ever stored encrypted (AES-GCM, key derived from the
+  // password with PBKDF2). The password itself is never stored, and can't be recovered.
+  const VAULT_KEY = 'pressx-studio-vault';
+  const BIN_ID_KEY = 'pressx-studio-bin-id';
+  const GAMES_KEY = 'backlog-queue-v5';          // owned by index.html; read-only here
+  const JSONBIN_KEY = 'backlog-jsonbin-key';     // shared with index.html
+  const BACKLOG_BIN_ID_KEY = 'backlog-jsonbin-id';
+  const ITERATIONS = 600000;
+  const MIN_PASSWORD = 8;
+  const STATUS = { playing: 'Playing', queued: 'Queued', finished: 'Finished' };
+
+  let session = null; // { password, key, salt, iterations } while unlocked
+  let data = null;    // { shows: [{id,name}], videos: [{id,title,showId,games:[{id,title}],date,publishedOn}] }
+  let games = [];
+  let filter = '';
+  let publishedOpen = false;
+  let syncing = false;
+  let syncStatus = '';
+  let lockEpoch = 0; // bumped on lock, so work that finishes later knows to stop
+  let saveChain = Promise.resolve();
+
+  const $ = id => document.getElementById(id);
+  const content = $('content');
+  const modalSlot = $('modal-slot');
+
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
+  function fold(s) { return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ''); }
+  function newId() { return crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(36).slice(2); }
+  function getStored(k) { try { return (localStorage.getItem(k) || '').trim(); } catch (e) { return ''; } }
+  function plural(n, word) { return n + ' ' + word + (n === 1 ? '' : 's'); }
+
+  // ---- encryption ----
+  function toB64(bytes) { let s = ''; bytes.forEach(b => { s += String.fromCharCode(b); }); return btoa(s); }
+  function fromB64(s) { return Uint8Array.from(atob(s), c => c.charCodeAt(0)); }
+  async function deriveKey(password, salt, iterations) {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    return crypto.subtle.deriveKey({ name: 'PBKDF2', hash: 'SHA-256', salt, iterations }, base,
+      { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  }
+  async function newSession(password) {
+    const salt = crypto.getRandomValues(new Uint8Array(16));
+    return { password, salt, iterations: ITERATIONS, key: await deriveKey(password, salt, ITERATIONS) };
+  }
+  async function encrypt(s, value) {
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, s.key, new TextEncoder().encode(value));
+    return { app: 'pressx-studio', v: 1, iterations: s.iterations, salt: toB64(s.salt), iv: toB64(iv), ct: toB64(new Uint8Array(ct)) };
+  }
+  function isVault(v) {
+    return !!v && v.app === 'pressx-studio' && v.v === 1 && Number.isInteger(v.iterations) && v.iterations > 0 && v.iterations <= 5000000 &&
+      ['salt', 'iv', 'ct'].every(k => typeof v[k] === 'string');
+  }
+  // Throws if the password is wrong (AES-GCM authenticates the data).
+  async function openVault(vault, password) {
+    const salt = fromB64(vault.salt);
+    const key = await deriveKey(password, salt, vault.iterations);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(vault.iv) }, key, fromB64(vault.ct));
+    const d = JSON.parse(new TextDecoder().decode(plain));
+    return { session: { password, key, salt, iterations: vault.iterations }, data: { shows: d.shows || [], videos: d.videos || [] } };
+  }
+  function readVault() {
+    const raw = localStorage.getItem(VAULT_KEY);
+    if (!raw) return null;
+    const v = JSON.parse(raw);
+    if (!isVault(v)) throw new Error('Unreadable studio data');
+    return v;
+  }
+  // Saves run one at a time, so an older save can't land after a newer one.
+  function save() {
+    const s = session, json = JSON.stringify(data);
+    saveChain = saveChain.then(async () => {
+      localStorage.setItem(VAULT_KEY, JSON.stringify(await encrypt(s, json)));
+      $('save-error').textContent = '';
+    }).catch(e => {
+      console.error('Save failed', e);
+      $('save-error').textContent = 'Your last change could not be saved on this device. Browser storage may be full or blocked.';
+    });
+    return saveChain;
+  }
+
+  // ---- backlog games ----
+  function loadGames() {
+    try {
+      const g = JSON.parse(localStorage.getItem(GAMES_KEY) || '[]');
+      games = Array.isArray(g) ? g : [];
+    } catch (e) { games = []; }
+  }
+  // Falls back to the title so a game deleted and re-added to the backlog stays linked.
+  function findGame(ref) {
+    return games.find(g => String(g.id) === String(ref.id)) || games.find(g => fold(g.title) && fold(g.title) === fold(ref.title));
+  }
+
+  // ---- dates (stored as local YYYY-MM-DD) ----
+  function today() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+  function dayNumber(ymd) { const p = ymd.split('-').map(Number); return Date.UTC(p[0], p[1] - 1, p[2]) / 86400000; }
+  function formatDate(ymd) {
+    const p = ymd.split('-').map(Number);
+    const opts = { weekday: 'short', day: 'numeric', month: 'short' };
+    if (p[0] !== new Date().getFullYear()) opts.year = 'numeric';
+    return new Date(p[0], p[1] - 1, p[2]).toLocaleDateString(undefined, opts);
+  }
+  function whenInfo(v) {
+    if (v.publishedOn) return { text: 'Published ' + formatDate(v.publishedOn), cls: '' };
+    if (!v.date) return { text: 'No date yet', cls: '' };
+    const n = dayNumber(v.date) - dayNumber(today());
+    const rel = n < 0 ? plural(-n, 'day') + ' overdue' : n === 0 ? 'today' : n === 1 ? 'tomorrow' : 'in ' + n + ' days';
+    return { text: formatDate(v.date) + ' \u00b7 ' + rel, cls: n < 0 ? 'overdue' : n <= 7 ? 'soon' : '' };
+  }
+
+  // ---- lock screen ----
+  function renderLock() {
+    $('lock-btn').hidden = true;
+    if (!window.crypto || !crypto.subtle) {
+      content.innerHTML = '<div class="win lock-box"><div class="content"><div class="add-label">Secure connection needed</div>' +
+        '<div class="note">Studio encrypts your data, which browsers only allow over https. Open this page with an https:// address.</div></div></div>';
+      return;
+    }
+    let vault = null;
+    try { vault = readVault(); }
+    catch (e) {
+      console.error(e);
+      content.innerHTML = '<div class="win lock-box"><div class="content"><div class="add-label">Studio can\'t open</div>' +
+        '<div class="note">The studio data on this device could not be read. Nothing has been changed or deleted.</div></div></div>';
+      return;
+    }
+    if (vault) {
+      content.innerHTML = '<div class="win lock-box"><form class="content" id="unlock-form">' +
+        '<label class="add-label" for="pw" style="display:block">Password</label>' +
+        '<input type="password" class="cs-input" id="pw" autocomplete="current-password" required />' +
+        '<div class="error" id="lock-error" role="alert"></div>' +
+        '<button class="cs-btn accent" id="unlock-btn">Unlock</button></form></div>';
+      $('unlock-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const btn = $('unlock-btn'), pw = $('pw').value;
+        btn.disabled = true; btn.textContent = 'Unlocking\u2026'; $('lock-error').textContent = '';
+        try {
+          const opened = await openVault(readVault(), pw);
+          start(opened.session, opened.data);
+        } catch (err) {
+          btn.disabled = false; btn.textContent = 'Unlock';
+          $('lock-error').textContent = 'That password didn\'t work. Try again.';
+          $('pw').select();
+        }
+      };
+      $('pw').focus();
+      return;
+    }
+    content.innerHTML = '<div class="win lock-box"><form class="content" id="setup-form">' +
+      '<div class="add-label">Set a password</div>' +
+      '<div class="note">Your shows and videos are encrypted with this password. It can\'t be reset, so keep it somewhere safe.</div>' +
+      '<label class="field-label" for="pw">Password (at least ' + MIN_PASSWORD + ' characters)</label>' +
+      '<input type="password" class="cs-input" id="pw" autocomplete="new-password" minlength="' + MIN_PASSWORD + '" required />' +
+      '<label class="field-label" for="pw2">Repeat password</label>' +
+      '<input type="password" class="cs-input" id="pw2" autocomplete="new-password" required />' +
+      '<div class="error" id="lock-error" role="alert"></div>' +
+      '<button class="cs-btn accent" id="setup-btn">Open Studio</button></form></div>' +
+      '<div class="win lock-box" style="margin-top:8px"><form class="content" id="restore-form">' +
+      '<div class="add-label">Already set up on another device?</div>' +
+      syncFields() +
+      '<div class="error" id="restore-error" role="alert"></div>' +
+      '<button class="cs-btn" id="restore-btn">Pull from cloud</button></form></div>';
+    $('setup-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const pw = $('pw').value;
+      if (pw !== $('pw2').value) { $('lock-error').textContent = 'The two passwords don\'t match.'; return; }
+      $('setup-btn').disabled = true;
+      start(await newSession(pw), { shows: [], videos: [] });
+      save();
+    };
+    $('restore-form').onsubmit = async (e) => {
+      e.preventDefault();
+      const btn = $('restore-btn');
+      btn.disabled = true; $('restore-error').textContent = '';
+      try {
+        storeSyncFields();
+        const v = await fetchCloudVault();
+        localStorage.setItem(VAULT_KEY, JSON.stringify(v));
+        renderLock();
+      } catch (err) {
+        btn.disabled = false;
+        $('restore-error').textContent = err.message;
+      }
+    };
+  }
+  function start(s, d) {
+    session = s; data = d; syncStatus = '';
+    loadGames();
+    render();
+  }
+  function lock() {
+    lockEpoch++;
+    session = null; data = null; filter = ''; syncing = false;
+    closeModal();
+    renderLock();
+  }
+
+  // ---- cloud sync (its own bin; the backlog's bin keeps its format) ----
+  function syncFields() {
+    return '<label class="field-label" for="in-key">JSONBin X-Master-Key</label>' +
+      '<input type="text" class="cs-input" id="in-key" autocomplete="off" value="' + esc(getStored(JSONBIN_KEY)) + '" />' +
+      '<label class="field-label" for="in-bin">Studio Bin ID</label>' +
+      '<input type="text" class="cs-input" id="in-bin" autocomplete="off" placeholder="Created on first push" value="' + esc(getStored(BIN_ID_KEY)) + '" />';
+  }
+  function storeSyncFields() {
+    const key = $('in-key').value.trim(), bin = $('in-bin').value.trim();
+    if (!key) throw new Error('Enter your JSONBin key first.');
+    if (bin && bin === getStored(BACKLOG_BIN_ID_KEY)) throw new Error('That is your backlog\'s Bin ID. Studio needs its own, or it would overwrite your games.');
+    localStorage.setItem(JSONBIN_KEY, key);
+    localStorage.setItem(BIN_ID_KEY, bin);
+  }
+  async function jsonbin(path, opts) {
+    let res;
+    try {
+      res = await fetch('https://api.jsonbin.io/v3/b' + path, Object.assign({}, opts, {
+        headers: Object.assign({ 'X-Master-Key': getStored(JSONBIN_KEY) }, opts && opts.headers)
+      }));
+    } catch (e) { throw new Error('Could not reach JSONBin. Check your connection.'); }
+    if (!res.ok) throw new Error('JSONBin refused the request (' + res.status + '). Check your key and Bin ID.');
+    return res.json();
+  }
+  async function fetchCloudVault() {
+    const bin = getStored(BIN_ID_KEY);
+    if (!bin) throw new Error('Enter your Studio Bin ID first.');
+    const res = await jsonbin('/' + encodeURIComponent(bin) + '/latest');
+    if (!isVault(res.record)) throw new Error('That bin doesn\'t hold Studio data.');
+    return res.record;
+  }
+  async function runSync(label, task) {
+    if (syncing) return;
+    const s = session, epoch = lockEpoch;
+    try { storeSyncFields(); } catch (e) { syncStatus = e.message; render(); return; }
+    syncing = true; syncStatus = label; render();
+    let status;
+    try { status = await task(s); } catch (e) { console.error(e); status = e.message; }
+    if (epoch !== lockEpoch) return;
+    syncing = false; syncStatus = status; render();
+  }
+  function push() {
+    runSync('Pushing\u2026', async (s) => {
+      const body = JSON.stringify(await encrypt(s, JSON.stringify(data)));
+      const bin = getStored(BIN_ID_KEY);
+      const headers = { 'Content-Type': 'application/json' };
+      if (bin) {
+        await jsonbin('/' + encodeURIComponent(bin), { method: 'PUT', headers, body });
+      } else {
+        const res = await jsonbin('', { method: 'POST', headers: Object.assign({ 'X-Bin-Name': 'pressx-studio', 'X-Bin-Private': 'true' }, headers), body });
+        if (!res.metadata || !res.metadata.id) throw new Error('JSONBin didn\'t return a Bin ID.');
+        localStorage.setItem(BIN_ID_KEY, res.metadata.id);
+      }
+      return 'Pushed.';
+    });
+  }
+  function pull() {
+    if (!window.confirm('This replaces every show and video on this device with the cloud copy. Continue?')) return;
+    runSync('Pulling\u2026', async (s) => {
+      const v = await fetchCloudVault();
+      let opened;
+      try { opened = await openVault(v, s.password); }
+      catch (e) { throw new Error('The cloud copy uses a different password. Change the password here to match, then pull again. Nothing was replaced.'); }
+      if (session !== s) return '';
+      session = opened.session; data = opened.data; filter = '';
+      closeModal();
+      await save();
+      return 'Pulled.';
+    });
+  }
+
+  // ---- main view ----
+  function showName(id) { const s = data.shows.find(s => s.id === id); return s ? s.name : ''; }
+  function upcoming(list) {
+    return list.filter(v => !v.publishedOn).sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999'));
+  }
+  function videoCard(v) {
+    const linked = (v.games || []).map(ref => ({ ref, g: findGame(ref) }));
+    const cover = linked.find(l => l.g && l.g.thumb);
+    const when = whenInfo(v);
+    const names = linked.map(l => esc(l.g ? l.g.title : l.ref.title) + ' (' + (l.g ? (STATUS[l.g.status] || 'Queued') : 'not in backlog') + ')').join(', ');
+    const left = linked.filter(l => l.g && l.g.status !== 'finished' && typeof l.g.playtime === 'number').reduce((s, l) => s + l.g.playtime, 0);
+    return '<div class="win video-card">' +
+      (cover ? '<img class="thumb" src="' + esc(cover.g.thumb) + '" alt="" />' : '<div class="thumb blank"></div>') +
+      '<div class="info">' +
+      '<div class="when ' + when.cls + '">' + esc(when.text) + '</div>' +
+      '<div class="title"><button type="button" class="title-btn" data-act="edit-video" data-id="' + esc(v.id) + '" title="Edit video">' + esc(v.title) + '</button></div>' +
+      '<div class="sub show-name">' + esc(showName(v.showId) || 'No show') + '</div>' +
+      (names ? '<div class="sub">' + names + '</div>' : '') +
+      (!v.publishedOn && left ? '<div class="sub">' + Math.round(left * 10) / 10 + 'h of games to finish</div>' : '') +
+      '</div><div class="row-btns">' +
+      (v.publishedOn ? '<button type="button" class="cs-btn mini" data-act="unpublish" data-id="' + esc(v.id) + '">Restore</button>'
+        : '<button type="button" class="cs-btn mini accent" data-act="publish" data-id="' + esc(v.id) + '" title="Mark as published">Done</button>') +
+      '</div></div>';
+  }
+  function label(text, action) {
+    return '<div class="section-label"><h2 style="font:inherit">' + text + '</h2>' + (action || '') + '</div>';
+  }
+  function emptyWin(text) { return '<div class="win"><div class="content empty">' + text + '</div></div>'; }
+
+  function render() {
+    if (!session) return;
+    $('lock-btn').hidden = false;
+    if (filter && !data.shows.some(s => s.id === filter)) filter = '';
+    const inFilter = data.videos.filter(v => !filter || v.showId === filter);
+    const up = upcoming(inFilter);
+    const done = inFilter.filter(v => v.publishedOn).sort((a, b) => b.publishedOn.localeCompare(a.publishedOn));
+
+    let html = label('Upcoming videos' + (up.length ? ' (' + up.length + ')' : ''), '<button type="button" class="cs-btn mini accent" data-act="add-video">Add video</button>');
+    if (data.shows.length) {
+      html += '<div class="filter-row">' + [{ id: '', name: 'All shows' }].concat(data.shows).map(s =>
+        '<button type="button" class="cs-btn mini" data-act="filter" data-id="' + esc(s.id) + '" aria-pressed="' + (filter === s.id) + '">' + esc(s.name) + '</button>').join('') + '</div>';
+    }
+    html += up.length ? '<div class="section-grid">' + up.map(videoCard).join('') + '</div>'
+      : emptyWin(filter ? 'No upcoming videos for this show.' : 'No upcoming videos. Add one to start planning.');
+
+    if (done.length) {
+      html += '<div style="text-align:center;margin:8px 0"><button type="button" class="cs-btn mini" data-act="toggle-published" aria-expanded="' + publishedOpen + '">' +
+        (publishedOpen ? 'Hide' : 'Show') + ' published (' + done.length + ')</button></div>';
+      if (publishedOpen) html += '<div class="section-grid">' + done.map(videoCard).join('') + '</div>';
+    }
+
+    html += label('Shows' + (data.shows.length ? ' (' + data.shows.length + ')' : ''), '<button type="button" class="cs-btn mini accent" data-act="add-show">Add show</button>');
+    html += data.shows.length ? '<div class="section-grid">' + data.shows.map(s => {
+      const vids = data.videos.filter(v => v.showId === s.id);
+      const next = upcoming(vids).find(v => v.date);
+      const nUp = vids.filter(v => !v.publishedOn).length;
+      return '<div class="win video-card"><div class="info"><div class="title"><button type="button" class="title-btn" data-act="edit-show" data-id="' + esc(s.id) + '" title="Edit show">' + esc(s.name) + '</button></div>' +
+        '<div class="sub">' + nUp + ' upcoming, ' + (vids.length - nUp) + ' published</div>' +
+        (next ? '<div class="sub">Next: ' + esc(whenInfo(next).text) + '</div>' : '') +
+        '</div></div>';
+    }).join('') + '</div>' : emptyWin('No shows yet. Add the series you run on your channel.');
+
+    const planned = new Set();
+    data.videos.forEach(v => (v.games || []).forEach(ref => { const g = findGame(ref); if (g) planned.add(g); }));
+    const unplanned = games.filter(g => (g.categories || []).includes('content') && !planned.has(g));
+    if (unplanned.length) {
+      html += label('Channel games without a video (' + unplanned.length + ')');
+      html += '<div class="section-grid">' + unplanned.map(g => '<div class="win video-card">' +
+        (g.thumb ? '<img class="thumb" src="' + esc(g.thumb) + '" alt="" />' : '<div class="thumb blank"></div>') +
+        '<div class="info"><div class="title">' + esc(g.title) + '</div><div class="sub">' + (STATUS[g.status] || 'Queued') + (g.period ? ', ' + esc(g.period) : '') + '</div></div>' +
+        '<div class="row-btns"><button type="button" class="cs-btn mini accent" data-act="plan" data-id="' + esc(g.id) + '">Plan video</button></div></div>').join('') + '</div>';
+    }
+
+    const dis = syncing ? ' disabled' : '';
+    html += label('Options');
+    html += '<div class="section-grid"><div class="win"><div class="content">' +
+      '<div class="add-label">Cloud sync</div>' +
+      '<div class="note">Uploads the encrypted copy only. On another device, enter the same key and Studio Bin ID, then pull. Your games sync separately from the Backlog page.</div>' +
+      syncFields() +
+      '<div class="modal-actions"><button type="button" class="cs-btn" data-act="pull"' + dis + '>Pull from cloud</button><button type="button" class="cs-btn accent" data-act="push"' + dis + '>Push to cloud</button></div>' +
+      '<div class="note" style="margin:8px 0 0" role="status">' + esc(syncStatus) + '</div>' +
+      '</div></div><div class="win"><div class="content"><div class="add-label">Password</div>' +
+      '<div class="note">Studio locks whenever this page is closed or reloaded.</div>' +
+      '<button type="button" class="cs-btn" data-act="change-pw">Change password</button></div></div></div>';
+    const typed = ['in-key', 'in-bin'].map(k => $(k) ? $(k).value : ''); // keep unsaved sync details
+    content.innerHTML = html;
+    if (typed[0]) $('in-key').value = typed[0];
+    if (typed[1]) $('in-bin').value = typed[1];
+  }
+
+  // ---- modals (outside #content, so a re-render never disturbs one) ----
+  let modalReturn = null;
+  function closeModal() {
+    modalSlot.innerHTML = '';
+    if (modalReturn && modalReturn.isConnected) modalReturn.focus();
+    modalReturn = null;
+  }
+  function openModal(title, body, saveText, onSave, onDelete) {
+    modalReturn = document.activeElement;
+    modalSlot.innerHTML = '<div class="modal-overlay"><div class="win modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-title"><form class="content" id="modal-form">' +
+      '<div class="add-label" id="modal-title">' + title + '</div>' + body +
+      '<div class="error" id="modal-error" role="alert"></div>' +
+      '<div class="modal-actions">' + (onDelete ? '<button type="button" class="cs-btn danger" id="modal-delete">Delete</button>' : '') +
+      '<button type="button" class="cs-btn" id="modal-cancel">Cancel</button><button class="cs-btn accent" id="modal-save">' + saveText + '</button></div></form></div></div>';
+    $('modal-cancel').onclick = closeModal;
+    if (onDelete) $('modal-delete').onclick = onDelete;
+    $('modal-form').onsubmit = (e) => { e.preventDefault(); onSave(); };
+    const first = modalSlot.querySelector('input');
+    if (first) first.focus();
+  }
+  function commit() { closeModal(); save(); render(); }
+
+  function editVideo(id, presetGame) {
+    const v = id ? data.videos.find(v => v.id === id) : null;
+    if (id && !v) return;
+    const picked = new Map(); // key -> {id,title}
+    const refs = v ? v.games || [] : presetGame ? [presetGame] : [];
+    refs.forEach(ref => { const g = findGame(ref) || ref; picked.set(String(g.id), { id: g.id, title: g.title }); });
+    const rank = g => (picked.has(String(g.id)) ? 0 : 2) + ((g.categories || []).includes('content') ? 0 : 1);
+    const missing = [...picked.values()].filter(p => !games.some(g => String(g.id) === String(p.id)));
+    const options = missing.concat(games.slice().sort((a, b) => rank(a) - rank(b)));
+    const showId = v ? v.showId : filter;
+    openModal(v ? 'Edit video' : 'Add video',
+      '<label class="field-label" for="v-title">Title</label><input type="text" class="cs-input" id="v-title" autocomplete="off" value="' + esc(v ? v.title : presetGame ? presetGame.title : '') + '" />' +
+      '<label class="field-label" for="v-show">Show</label><select class="cs-select" id="v-show"><option value="">No show</option>' +
+      data.shows.map(s => '<option value="' + esc(s.id) + '"' + (s.id === showId ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
+      '<label class="field-label" for="v-date">Publish date (optional)</label><input type="date" class="cs-input" id="v-date" value="' + esc(v ? v.date : '') + '" />' +
+      (options.length ? '<label class="field-label" for="v-search">Games</label><input type="text" class="cs-input" id="v-search" autocomplete="off" placeholder="Search backlog" />' +
+        '<div class="game-list" id="v-games">' + options.map((g, i) => '<div class="cs-checkbox" data-t="' + fold(g.title) + '"><input type="checkbox" id="vg-' + i + '" data-i="' + i + '"' + (picked.has(String(g.id)) ? ' checked' : '') + ' />' +
+          '<label class="cs-checkbox__label" for="vg-' + i + '">' + esc(g.title) + '<span class="status">' + (missing.includes(g) ? 'Not in backlog' : STATUS[g.status] || 'Queued') + '</span></label></div>').join('') + '</div>'
+        : '<div class="note">Your backlog is empty on this device. Add games there to link them to a video.</div>'),
+      'Save', () => {
+        const title = $('v-title').value.trim();
+        if (!title) { $('modal-error').textContent = 'Give the video a title.'; $('v-title').focus(); return; }
+        const next = { title, showId: $('v-show').value, date: $('v-date').value, games: [...picked.values()] };
+        if (v) { const cur = data.videos.find(x => x.id === v.id); if (cur) Object.assign(cur, next); else data.videos.push(Object.assign({}, v, next)); }
+        else data.videos.push(Object.assign({ id: newId(), publishedOn: '' }, next));
+        if (filter && next.showId !== filter) filter = ''; // don't hide what was just saved
+        commit();
+      }, v ? () => {
+        if (!window.confirm('Delete \u201c' + v.title + '\u201d? This can\'t be undone.')) return;
+        data.videos = data.videos.filter(x => x.id !== v.id);
+        commit();
+      } : null);
+    if (!options.length) return;
+    $('v-games').onchange = (e) => {
+      const g = options[Number(e.target.dataset.i)];
+      if (e.target.checked) picked.set(String(g.id), { id: g.id, title: g.title }); else picked.delete(String(g.id));
+    };
+    $('v-search').oninput = () => {
+      const q = fold($('v-search').value);
+      for (const row of $('v-games').children) row.classList.toggle('is-filtered', !row.dataset.t.includes(q));
+    };
+    $('v-search').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+  }
+  function editShow(id) {
+    const s = id ? data.shows.find(s => s.id === id) : null;
+    if (id && !s) return;
+    openModal(s ? 'Edit show' : 'Add show',
+      '<label class="field-label" for="s-name">Name</label><input type="text" class="cs-input" id="s-name" autocomplete="off" value="' + esc(s ? s.name : '') + '" />',
+      'Save', () => {
+        const name = $('s-name').value.trim();
+        const clash = data.shows.some(x => (!s || x.id !== s.id) && x.name.toLowerCase() === name.toLowerCase());
+        if (!name || clash) { $('modal-error').textContent = name ? 'You already have a show with that name.' : 'Give the show a name.'; $('s-name').focus(); return; }
+        const cur = s && data.shows.find(x => x.id === s.id);
+        if (cur) cur.name = name; else data.shows.push({ id: s ? s.id : newId(), name });
+        commit();
+      }, s ? () => {
+        const n = data.videos.filter(v => v.showId === s.id).length;
+        if (!window.confirm('Delete \u201c' + s.name + '\u201d?' + (n ? ' Its ' + plural(n, 'video') + ' will be kept, with no show.' : ''))) return;
+        data.shows = data.shows.filter(x => x.id !== s.id);
+        data.videos.forEach(v => { if (v.showId === s.id) v.showId = ''; });
+        commit();
+      } : null);
+  }
+  function changePassword() {
+    openModal('Change password',
+      '<div class="note">This can\'t be reset, so keep it somewhere safe. If you use cloud sync, push afterwards.</div>' +
+      '<label class="field-label" for="p-old">Current password</label><input type="password" class="cs-input" id="p-old" autocomplete="current-password" />' +
+      '<label class="field-label" for="p-new">New password (at least ' + MIN_PASSWORD + ' characters)</label><input type="password" class="cs-input" id="p-new" autocomplete="new-password" />' +
+      '<label class="field-label" for="p-new2">Repeat new password</label><input type="password" class="cs-input" id="p-new2" autocomplete="new-password" />',
+      'Change', async () => {
+        const next = $('p-new').value, s = session;
+        const err = $('p-old').value !== s.password ? 'The current password is wrong.'
+          : next.length < MIN_PASSWORD ? 'Use at least ' + MIN_PASSWORD + ' characters.'
+          : next !== $('p-new2').value ? 'The two new passwords don\'t match.' : '';
+        $('modal-error').textContent = err;
+        if (err) return;
+        $('modal-save').disabled = true;
+        const fresh = await newSession(next);
+        if (session !== s) return;
+        session = fresh;
+        syncStatus = 'Password changed.';
+        commit();
+      });
+  }
+
+  // ---- events ----
+  content.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-act]');
+    if (!btn || !session) return;
+    const id = btn.dataset.id;
+    const video = () => data.videos.find(v => v.id === id);
+    switch (btn.dataset.act) {
+      case 'add-video': editVideo(); break;
+      case 'edit-video': editVideo(id); break;
+      case 'plan': { const g = games.find(g => String(g.id) === id); if (g) editVideo(null, g); break; }
+      case 'publish': { const v = video(); if (v) { v.publishedOn = today(); save(); render(); } break; }
+      case 'unpublish': { const v = video(); if (v) { v.publishedOn = ''; save(); render(); } break; }
+      case 'filter': filter = id; render(); break;
+      case 'toggle-published': publishedOpen = !publishedOpen; render(); break;
+      case 'add-show': editShow(); break;
+      case 'edit-show': editShow(id); break;
+      case 'push': push(); break;
+      case 'pull': pull(); break;
+      case 'change-pw': changePassword(); break;
+    }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && modalSlot.firstChild) closeModal(); });
+  $('lock-btn').onclick = () => { saveChain.then(lock); };
+
+  // Another tab changed the backlog or the studio: pick it up instead of overwriting it later.
+  window.addEventListener('storage', async (e) => {
+    if (!session) { if (e.key === VAULT_KEY && !($('pw') && $('pw').value)) renderLock(); return; }
+    if (e.key === GAMES_KEY) { loadGames(); render(); }
+    else if (e.key === VAULT_KEY) {
+      const s = session;
+      try {
+        const opened = await openVault(readVault(), s.password);
+        if (session === s) { session = opened.session; data = opened.data; render(); }
+      } catch (err) { if (session === s) lock(); }
+    }
+  });
+
+  renderLock();
+})();
+</script>
+</body>
+</html>
