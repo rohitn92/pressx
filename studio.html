@@ -433,13 +433,17 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
   // ---- cloud sync (its own bin; the backlog's bin keeps its format) ----
   function syncFields() {
     return '<label class="field-label" for="in-key">JSONBin X-Master-Key</label>' +
-      '<input type="text" class="cs-input" id="in-key" autocomplete="off" value="' + esc(getStored(JSONBIN_KEY)) + '" />' +
+      '<input type="password" class="cs-input" id="in-key" autocomplete="current-password" value="' + esc(getStored(JSONBIN_KEY)) + '" />' +
       '<label class="field-label" for="in-bin">Studio Bin ID</label>' +
       '<input type="text" class="cs-input" id="in-bin" autocomplete="off" placeholder="Created on first push" value="' + esc(getStored(BIN_ID_KEY)) + '" />';
   }
   function storeSyncFields() {
     const key = $('in-key').value.trim(), bin = $('in-bin').value.trim();
     if (!key) throw new Error('Enter your JSONBin key first.');
+    // The key is a password field so password managers can fill it. They may also fill the
+    // wrong password (e.g. Studio's), so check before a new, odd-looking key is saved or sent.
+    if (key !== getStored(JSONBIN_KEY) && !key.startsWith('$2') &&
+        !window.confirm('That doesn\'t look like a JSONBin key, which normally starts with $2. Use it anyway?')) throw new Error('Check your JSONBin key, then try again. Nothing was sent.');
     if (bin && bin === getStored(BACKLOG_BIN_ID_KEY)) throw new Error('That is your backlog\'s Bin ID. Studio needs its own, or it would overwrite your games.');
     localStorage.setItem(JSONBIN_KEY, key);
     localStorage.setItem(BIN_ID_KEY, bin);
@@ -580,8 +584,8 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
     html += '<div class="section-grid"><div class="win"><div class="content">' +
       '<div class="add-label">Cloud sync</div>' +
       '<div class="note">Uploads the encrypted copy only. On another device, enter the same key and Studio Bin ID, then pull. Your games sync separately from the Backlog page.</div>' +
-      syncFields() +
-      '<div class="modal-actions"><button type="button" class="cs-btn" data-act="pull"' + dis + '>Pull from cloud</button><button type="button" class="cs-btn accent" data-act="push"' + dis + '>Push to cloud</button></div>' +
+      '<form onsubmit="return false">' + syncFields() +
+      '<div class="modal-actions"><button type="button" class="cs-btn" data-act="pull"' + dis + '>Pull from cloud</button><button type="button" class="cs-btn accent" data-act="push"' + dis + '>Push to cloud</button></div></form>' +
       '<div class="note" style="margin:8px 0 0" role="status">' + esc(syncStatus) + '</div>' +
       '</div></div><div class="win"><div class="content"><div class="add-label">Password</div>' +
       '<div class="note">Studio locks whenever this page is closed or reloaded.</div>' +
