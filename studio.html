@@ -201,6 +201,7 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
 .video-card .title { font-size: 16px; line-height: 1.2; color: white; margin-bottom: 4px; overflow-wrap: anywhere; }
 .video-card .sub { font-size: 12px; line-height: 1.4; color: var(--text-3); overflow-wrap: anywhere; }
 .video-card .show-name { color: var(--secondary-text); }
+.games-btn { margin-top: 8px; }
 .thumb.blank { display: block; }
 .modal-box { max-width: 400px; max-height: 100%; overflow-y: auto; }
 .game-list {
@@ -519,6 +520,7 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
       '<div class="sub show-name">' + esc(showName(v.showId) || 'No show') + '</div>' +
       (names ? '<div class="sub">' + names + '</div>' : '') +
       (!v.publishedOn && left ? '<div class="sub">' + Math.round(left * 10) / 10 + 'h of games to finish</div>' : '') +
+      '<button type="button" class="cs-btn mini games-btn" data-act="edit-games" data-id="' + esc(v.id) + '">' + (linked.length ? 'Change games' : 'Attach games') + '</button>' +
       '</div><div class="row-btns">' +
       (v.publishedOn ? '<button type="button" class="cs-btn mini" data-act="unpublish" data-id="' + esc(v.id) + '">Restore</button>'
         : '<button type="button" class="cs-btn mini accent" data-act="publish" data-id="' + esc(v.id) + '" title="Mark as published">Done</button>') +
@@ -612,29 +614,56 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
   }
   function commit() { closeModal(); save(); render(); }
 
-  function editVideo(id, presetGame) {
-    const v = id ? data.videos.find(v => v.id === id) : null;
-    if (id && !v) return;
+  // Searchable backlog checklist, used by the video form and the card's games button.
+  function gamePicker(refs) {
     const picked = new Map(); // key -> {id,title}
-    const refs = v ? v.games || [] : presetGame ? [presetGame] : [];
-    refs.forEach(ref => { const g = findGame(ref) || ref; picked.set(String(g.id), { id: g.id, title: g.title }); });
+    (refs || []).forEach(ref => { const g = findGame(ref) || ref; picked.set(String(g.id), { id: g.id, title: g.title }); });
     const rank = g => (picked.has(String(g.id)) ? 0 : 2) + ((g.categories || []).includes('content') ? 0 : 1);
     const missing = [...picked.values()].filter(p => !games.some(g => String(g.id) === String(p.id)));
     const options = missing.concat(games.slice().sort((a, b) => rank(a) - rank(b)));
+    const html = (options.length ? '<label class="field-label" for="v-search">Games from your backlog</label><input type="text" class="cs-input" id="v-search" autocomplete="off" placeholder="Search backlog" />' +
+      '<div class="game-list" id="v-games">' + options.map((g, i) => '<div class="cs-checkbox" data-t="' + fold(g.title) + '"><input type="checkbox" id="vg-' + i + '" data-i="' + i + '"' + (picked.has(String(g.id)) ? ' checked' : '') + ' />' +
+        '<label class="cs-checkbox__label" for="vg-' + i + '">' + esc(g.title) + '<span class="status">' + (missing.includes(g) ? 'Not in backlog' : STATUS[g.status] || 'Queued') + '</span></label></div>').join('') +
+      '<div class="note is-filtered" id="v-nomatch">No games match.</div></div>' : '') +
+      (games.length ? '' : '<div class="note">There are no backlog games in this browser yet. Open <a href="./" style="color:var(--accent)">Backlog</a> here, then add games or use Pull from cloud.</div>');
+    return {
+      html,
+      value: () => [...picked.values()],
+      attach() {
+        if (!options.length) return;
+        $('v-games').onchange = (e) => {
+          const g = options[Number(e.target.dataset.i)];
+          if (e.target.checked) picked.set(String(g.id), { id: g.id, title: g.title }); else picked.delete(String(g.id));
+        };
+        $('v-search').oninput = () => {
+          const q = fold($('v-search').value);
+          let shown = 0;
+          $('v-games').querySelectorAll('.cs-checkbox').forEach(row => {
+            const ok = row.dataset.t.includes(q);
+            row.classList.toggle('is-filtered', !ok);
+            if (ok) shown++;
+          });
+          $('v-nomatch').classList.toggle('is-filtered', shown > 0);
+        };
+        $('v-search').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+      }
+    };
+  }
+  function editVideo(id, presetGame) {
+    const v = id ? data.videos.find(v => v.id === id) : null;
+    if (id && !v) return;
+    const picker = gamePicker(v ? v.games : presetGame ? [presetGame] : []);
     const showId = v ? v.showId : filter;
     openModal(v ? 'Edit video' : 'Add video',
       '<label class="field-label" for="v-title">Title</label><input type="text" class="cs-input" id="v-title" autocomplete="off" value="' + esc(v ? v.title : presetGame ? presetGame.title : '') + '" />' +
       '<label class="field-label" for="v-show">Show</label><select class="cs-select" id="v-show"><option value="">No show</option>' +
       data.shows.map(s => '<option value="' + esc(s.id) + '"' + (s.id === showId ? ' selected' : '') + '>' + esc(s.name) + '</option>').join('') + '</select>' +
       '<label class="field-label" for="v-date">Publish date (optional)</label><input type="date" class="cs-input" id="v-date" value="' + esc(v ? v.date : '') + '" />' +
-      (options.length ? '<label class="field-label" for="v-search">Games</label><input type="text" class="cs-input" id="v-search" autocomplete="off" placeholder="Search backlog" />' +
-        '<div class="game-list" id="v-games">' + options.map((g, i) => '<div class="cs-checkbox" data-t="' + fold(g.title) + '"><input type="checkbox" id="vg-' + i + '" data-i="' + i + '"' + (picked.has(String(g.id)) ? ' checked' : '') + ' />' +
-          '<label class="cs-checkbox__label" for="vg-' + i + '">' + esc(g.title) + '<span class="status">' + (missing.includes(g) ? 'Not in backlog' : STATUS[g.status] || 'Queued') + '</span></label></div>').join('') + '</div>'
-        : '<div class="note">Your backlog is empty on this device. Add games there to link them to a video.</div>'),
+      picker.html,
       'Save', () => {
         const title = $('v-title').value.trim();
         if (!title) { $('modal-error').textContent = 'Give the video a title.'; $('v-title').focus(); return; }
-        const next = { title, showId: $('v-show').value, date: $('v-date').value, games: [...picked.values()] };
+        const next = { title, showId: $('v-show').value, date: $('v-date').value, games: picker.value() };
         if (v) { const cur = data.videos.find(x => x.id === v.id); if (cur) Object.assign(cur, next); else data.videos.push(Object.assign({}, v, next)); }
         else data.videos.push(Object.assign({ id: newId(), publishedOn: '' }, next));
         if (filter && next.showId !== filter) filter = ''; // don't hide what was just saved
@@ -644,16 +673,18 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
         data.videos = data.videos.filter(x => x.id !== v.id);
         commit();
       } : null);
-    if (!options.length) return;
-    $('v-games').onchange = (e) => {
-      const g = options[Number(e.target.dataset.i)];
-      if (e.target.checked) picked.set(String(g.id), { id: g.id, title: g.title }); else picked.delete(String(g.id));
-    };
-    $('v-search').oninput = () => {
-      const q = fold($('v-search').value);
-      for (const row of $('v-games').children) row.classList.toggle('is-filtered', !row.dataset.t.includes(q));
-    };
-    $('v-search').onkeydown = (e) => { if (e.key === 'Enter') e.preventDefault(); };
+    picker.attach();
+  }
+  function editGames(id) {
+    const v = data.videos.find(v => v.id === id);
+    if (!v) return;
+    const picker = gamePicker(v.games);
+    openModal('Games for ' + esc(v.title), picker.html, 'Save', () => {
+      const cur = data.videos.find(x => x.id === id);
+      if (cur) cur.games = picker.value();
+      commit();
+    });
+    picker.attach();
   }
   function editShow(id) {
     const s = id ? data.shows.find(s => s.id === id) : null;
@@ -706,6 +737,7 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
     switch (btn.dataset.act) {
       case 'add-video': editVideo(); break;
       case 'edit-video': editVideo(id); break;
+      case 'edit-games': editGames(id); break;
       case 'plan': { const g = games.find(g => String(g.id) === id); if (g) editVideo(null, g); break; }
       case 'publish': { const v = video(); if (v) { v.publishedOn = today(); save(); render(); } break; }
       case 'unpublish': { const v = video(); if (v) { v.publishedOn = ''; save(); render(); } break; }
