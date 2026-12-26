@@ -223,6 +223,9 @@ html, body {
 
 #save-note { font-size: clamp(10px, 6.4px + 0.52vw, 13px); color: var(--text-3); text-align: center; margin-top: 16px; }
 
+.studio-link { text-align: center; margin-top: 16px; }
+.studio-link .cs-btn { display: inline-block; text-decoration: none; }
+
 .cs-hr { border: none; border-top: 1px solid var(--border-dark); border-bottom: 1px solid var(--border-light); margin: 8px 0; }
 
 .thumb-wrap, .thumb-placeholder {
@@ -306,6 +309,7 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; -webkit-user
     </div>
   </div>
   <div id="content-rest"></div>
+  <div class="studio-link"><a class="cs-btn mini" href="studio">Open Studio</a></div>
 </div>
 <input type="file" id="thumb-file" accept="image/*" style="display:none" />
 
