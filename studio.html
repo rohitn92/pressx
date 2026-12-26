@@ -520,7 +520,7 @@ input[type="date"].cs-input { color-scheme: dark; font-family: inherit; -webkit-
       '<div class="sub show-name">' + esc(showName(v.showId) || 'No show') + '</div>' +
       (names ? '<div class="sub">' + names + '</div>' : '') +
       (!v.publishedOn && left ? '<div class="sub">' + Math.round(left * 10) / 10 + 'h of games to finish</div>' : '') +
-      '<button type="button" class="cs-btn mini games-btn" data-act="edit-games" data-id="' + esc(v.id) + '">' + (linked.length ? 'Change games' : 'Attach games') + '</button>' +
+      (linked.length ? '' : '<button type="button" class="cs-btn mini games-btn" data-act="edit-games" data-id="' + esc(v.id) + '">Attach games</button>') +
       '</div><div class="row-btns">' +
       (v.publishedOn ? '<button type="button" class="cs-btn mini" data-act="unpublish" data-id="' + esc(v.id) + '">Restore</button>'
         : '<button type="button" class="cs-btn mini accent" data-act="publish" data-id="' + esc(v.id) + '" title="Mark as published">Done</button>') +
